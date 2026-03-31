@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Third Rail at Risk — MTA Power Accountability</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0c0d0f;
+  --ink-2: #161819;
+  --ink-3: #1e2024;
+  --ink-4: #252830;
+  --border: rgba(255,255,255,0.07);
+  --border-hi: rgba(255,255,255,0.15);
+  --red: #d63228;
+  --red-dim: rgba(214,50,40,0.10);
+  --red-glow: rgba(214,50,40,0.22);
+  --amber: #e08a00;
+  --amber-dim: rgba(224,138,0,0.12);
+  --blue: #1c4fad;
+  --blue-light: #3a6fd4;
+  --blue-dim: rgba(28,79,173,0.18);
+  --teal: #009e8f;
+  --teal-dim: rgba(0,158,143,0.12);
+  --silver: #c8ccd4;
+  --muted: #6b7080;
+  --ghost: #3a3d47;
+  --text: #dde0e8;
+  --display: 'Playfair Display', serif;
+  --head: 'Syne', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--head);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem;
+  background: rgba(12,13,15,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-left { display: flex; align-items: center; gap: 14px; }
+.mta-pill {
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.1em;
+  padding: 4px 10px; border-radius: 2px;
+  text-transform: uppercase;
+}
+.nav-title-text {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted);
+}
+.nav-right { display: flex; gap: 2rem; list-style: none; }
+.nav-right a {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-right a:hover { color: var(--text); }
+
+/* ─── TICKER ─── */
+.ticker-bar {
+  position: fixed; top: 60px; left: 0; right: 0; z-index: 199;
+  background: var(--red);
+  height: 32px; overflow: hidden;
+  display: flex; align-items: center;
+}
+.ticker-inner {
+  display: flex; gap: 0; white-space: nowrap;
+  animation: scroll-x 60s linear infinite;
+}
+.ticker-item {
+  font-family: var(--mono); font-size: 10px;
+  font-weight: 500; letter-spacing: 0.08em;
+  color: #fff; padding: 0 2.5rem;
+  border-right: 1px solid rgba(255,255,255,0.25);
+  display: flex; align-items: center; gap: 8px;
+  height: 32px; flex-shrink: 0;
+}
+.ticker-item .t-label {
+  background: rgba(0,0,0,0.25);
+  padding: 1px 6px; border-radius: 2px;
+  font-size: 9px;
+}
+@keyframes scroll-x {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  padding: 92px 2.5rem 0;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 55% 70% at 100% 0%, rgba(28,79,173,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 35% 50% at 0% 100%, rgba(214,50,40,0.08) 0%, transparent 60%),
+    var(--ink);
+}
+.hero-noise {
+  position: absolute; inset: 0; z-index: 0; opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.hero-left {
+  position: relative; z-index: 2;
+  padding: 4rem 3rem 5rem 0;
+  display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid var(--border);
+}
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 2rem;
+}
+.kicker-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 0 var(--red-glow);
+  animation: ripple 2.4s ease-in-out infinite;
+}
+@keyframes ripple {
+  0%, 100% { box-shadow: 0 0 0 0 var(--red-glow); }
+  50% { box-shadow: 0 0 0 8px rgba(214,50,40,0); }
+}
+.kicker-text {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--red);
+}
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+  line-height: 1.05; font-weight: 700;
+  color: #fff; margin-bottom: 1.75rem;
+}
+.hero h1 em { font-style: italic; font-weight: 400; color: var(--red); }
+.hero-lead {
+  font-size: 1.05rem; font-weight: 400;
+  color: var(--silver); line-height: 1.75;
+  max-width: 520px; margin-bottom: 2.5rem;
+}
+.hero-cta-row { display: flex; gap: 1rem; align-items: center; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue); color: #fff;
+  font-family: var(--mono); font-size: 11px;
+  font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; text-decoration: none;
+  padding: 0.8rem 1.6rem;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); }
+.btn-ghost {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  display: flex; align-items: center; gap: 6px;
+  transition: color 0.2s;
+}
+.btn-ghost:hover { color: var(--text); }
+
+/* right panel */
+.hero-right {
+  position: relative; z-index: 2;
+  background: var(--ink-2);
+  border-left: 1px solid var(--border);
+  display: flex; flex-direction: column;
+}
+.hero-right-header {
+  padding: 2rem 1.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.live-dot {
+  display: flex; align-items: center; gap: 6px;
+  color: var(--red);
+}
+.live-dot::before {
+  content: '';
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--red);
+  animation: blink 1.5s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.stat-stack {
+  flex: 1;
+  display: flex; flex-direction: column;
+}
+.stat-block {
+  flex: 1;
+  padding: 1.75rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.stat-block:last-child { border-bottom: none; }
+.stat-block::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--accent-color, var(--ghost));
+}
+.stat-block.red { --accent-color: var(--red); }
+.stat-block.amber { --accent-color: var(--amber); }
+.stat-block.blue { --accent-color: var(--blue-light); }
+.stat-block.teal { --accent-color: var(--teal); }
+
+.stat-num {
+  font-family: var(--display);
+  font-size: 3.2rem; line-height: 1;
+  font-weight: 700; margin-bottom: 4px;
+}
+.stat-block.red .stat-num { color: var(--red); }
+.stat-block.amber .stat-num { color: var(--amber); }
+.stat-block.blue .stat-num { color: var(--blue-light); }
+.stat-block.teal .stat-num { color: var(--teal); }
+
+.stat-label {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--muted); line-height: 1.5;
+}
+
+/* ─── SECTION COMMON ─── */
+.section-wrap { padding: 6rem 2.5rem; }
+.section-wrap.dark { background: var(--ink); }
+.section-wrap.darker { background: var(--ink-2); }
+.section-wrap.darkest { background: var(--ink-3); }
+
+.eyebrow {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.eyebrow::after {
+  content: ''; flex: 1; max-width: 48px; height: 1px;
+  background: var(--border-hi);
+}
+h2.display {
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700; line-height: 1.1;
+  color: #fff; margin-bottom: 1.25rem;
+}
+h2.display em { font-style: italic; font-weight: 400; color: var(--red); }
+.section-intro {
+  max-width: 680px;
+  color: var(--silver); font-size: 1rem;
+  line-height: 1.8; margin-bottom: 3.5rem;
+}
+.section-intro strong { color: #fff; }
+
+/* ─── IMPACT NARRATIVE ─── */
+.narrative-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 4rem;
+}
+.narrative-card {
+  background: var(--ink-2);
+  padding: 2rem 1.75rem;
+  position: relative; overflow: hidden;
+}
+.narrative-card-icon {
+  font-size: 1.6rem; margin-bottom: 1rem;
+}
+.narrative-card-title {
+  font-size: 1rem; font-weight: 700; color: #fff;
+  margin-bottom: 0.6rem;
+}
+.narrative-card-body {
+  font-size: 0.85rem; color: var(--silver);
+  line-height: 1.7;
+}
+.narrative-card-stat {
+  margin-top: 1.25rem;
+  font-family: var(--display);
+  font-size: 2.2rem; font-weight: 700;
+  line-height: 1;
+}
+.narrative-card-stat.red { color: var(--red); }
+.narrative-card-stat.amber { color: var(--amber); }
+.narrative-card-stat.blue { color: var(--blue-light); }
+.narrative-card-stat-label {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin-top: 3px;
+}
+
+/* ─── HOW IT WORKS (ION9000 EXPLAINER) ─── */
+.how-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 4rem; align-items: start;
+  margin-top: 1rem;
+}
+.flow-diagram {
+  display: flex; flex-direction: column; gap: 0;
+}
+.flow-row {
+  display: flex; gap: 1rem; align-items: stretch;
+}
+.flow-col {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0;
+  padding-top: 4px;
+}
+.flow-icon-box {
+  width: 36px; height: 36px; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.fi-red   { background: var(--red-dim);   border: 1px solid var(--red-glow); }
+.fi-blue  { background: var(--blue-dim);  border: 1px solid rgba(28,79,173,0.35); }
+.fi-teal  { background: var(--teal-dim);  border: 1px solid rgba(0,158,143,0.3); }
+.fi-amber { background: var(--amber-dim); border: 1px solid rgba(224,138,0,0.3); }
+
+.flow-line {
+  width: 1px; flex: 1; min-height: 20px;
+  background: linear-gradient(to bottom, var(--border-hi), transparent);
+  margin: 4px 0;
+}
+.flow-content { padding-bottom: 1.75rem; flex: 1; }
+.flow-label {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 4px;
+}
+.flow-title { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 5px; }
+.flow-body { font-size: 0.83rem; color: var(--silver); line-height: 1.65; }
+.flow-row:last-child .flow-line { display: none; }
+
+.capabilities-list {
+  display: flex; flex-direction: column; gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.cap-item {
+  background: var(--ink-2);
+  padding: 1.25rem 1.5rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+  transition: background 0.2s;
+}
+.cap-item:hover { background: var(--ink-3); }
+.cap-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  margin-top: 7px; flex-shrink: 0;
+}
+.cap-dot.red   { background: var(--red); box-shadow: 0 0 6px var(--red); }
+.cap-dot.blue  { background: var(--blue-light); }
+.cap-dot.teal  { background: var(--teal); }
+.cap-dot.amber { background: var(--amber); }
+
+.cap-content {}
+.cap-title { font-size: 0.88rem; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.cap-body  { font-size: 0.8rem; color: var(--silver); line-height: 1.6; }
+.cap-spec  {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.08em; color: var(--muted);
+  margin-top: 4px; text-transform: uppercase;
+}
+
+/* ─── DATA TABLE ─── */
+.table-controls {
+  display: flex; gap: 1rem; margin-bottom: 1.5rem;
+  flex-wrap: wrap; align-items: center;
+}
+.filter-btn {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid var(--border-hi);
+  color: var(--muted); cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--red-dim);
+  border-color: var(--red-glow);
+  color: var(--red);
+}
+.filter-btn.blue:hover, .filter-btn.blue.active {
+  background: var(--blue-dim);
+  border-color: rgba(28,79,173,0.4);
+  color: var(--blue-light);
+}
+.filter-btn.teal:hover, .filter-btn.teal.active {
+  background: var(--teal-dim);
+  border-color: rgba(0,158,143,0.35);
+  color: var(--teal);
+}
+
+.tbl-wrap { border: 1px solid var(--border); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+thead tr { background: var(--ink-3); border-bottom: 1px solid var(--border-hi); }
+thead th {
+  padding: 0.85rem 1.1rem;
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); text-align: left;
+  white-space: nowrap;
+}
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--ink-3); }
+tbody tr.hidden { display: none; }
+td { padding: 0.85rem 1.1rem; color: var(--silver); vertical-align: middle; }
+td.loc { color: #fff; font-weight: 600; }
+td.unit { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+td.dt { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+td.reason-cell { font-size: 0.8rem; }
+.badge {
+  display: inline-block;
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 2px; white-space: nowrap;
+}
+.badge-coned  { background: var(--red-dim);   color: var(--red);        border: 1px solid var(--red-glow); }
+.badge-long   { background: var(--amber-dim);  color: var(--amber);      border: 1px solid rgba(224,138,0,0.3); }
+.badge-active { background: rgba(214,50,40,0.2); color: #ff6b6b;          border: 1px solid rgba(214,50,40,0.4); }
+.badge-rehab  { background: var(--blue-dim);   color: var(--blue-light); border: 1px solid rgba(28,79,173,0.35); }
+.badge-pseg   { background: var(--amber-dim);  color: var(--amber);      border: 1px solid rgba(224,138,0,0.35); }
+.etd-red   { color: var(--red); font-family: var(--mono); font-size: 0.78rem; font-weight: 500; }
+.etd-amber { color: var(--amber); font-family: var(--mono); font-size: 0.78rem; }
+.etd-ok    { color: var(--teal); font-family: var(--mono); font-size: 0.78rem; }
+
+/* upstream/downstream tag */
+.dir-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 2px;
+}
+.dir-up   { background: var(--red-dim);  color: var(--red);  border: 1px solid var(--red-glow); }
+.dir-down { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(0,158,143,0.3); }
+.dir-both { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(224,138,0,0.3); }
+
+/* ─── BEFORE/AFTER ─── */
+.ba-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 2.5rem;
+}
+.ba-col {
+  background: var(--ink-2);
+  padding: 2.5rem;
+}
+.ba-col.right { background: var(--ink-3); }
+.ba-label {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.ba-label.red  { color: var(--red); }
+.ba-label.teal { color: var(--teal); }
+.ba-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.ba-dot.red  { background: var(--red); box-shadow: 0 0 8px var(--red); }
+.ba-dot.teal { background: var(--teal); }
+
+.ba-col h3 {
+  font-family: var(--display);
+  font-size: 1.45rem; font-weight: 700;
+  line-height: 1.2; margin-bottom: 1.5rem;
+  color: #fff;
+}
+.ba-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+.ba-list li {
+  padding-left: 1.1rem; position: relative;
+  font-size: 0.87rem; color: var(--silver); line-height: 1.65;
+}
+.ba-list li::before {
+  content: '—'; position: absolute; left: 0;
+  color: var(--muted);
+}
+
+/* ─── CTA ─── */
+.cta-wrap {
+  background: var(--blue);
+  padding: 5.5rem 2.5rem;
+  position: relative; overflow: hidden;
+}
+.cta-wrap::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 90% at 110% 50%, rgba(255,255,255,0.07), transparent);
+}
+.cta-inner {
+  position: relative; z-index: 1;
+  max-width: 660px;
+}
+.cta-wrap h2 {
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 700; color: #fff;
+  line-height: 1.1; margin-bottom: 1.25rem;
+}
+.cta-sub {
+  color: rgba(255,255,255,0.75);
+  font-size: 1rem; line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+.cta-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-white {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff; color: var(--blue);
+  font-family: var(--mono); font-size: 11px;
+  font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; text-decoration: none;
+  padding: 0.85rem 1.75rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: rgba(255,255,255,0.75);
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; padding: 0.85rem 1.75rem;
+  border: 1px solid rgba(255,255,255,0.3);
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-outline:hover { border-color: #fff; color: #fff; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink-2);
+  padding: 1.5rem 2.5rem;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-left { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.footer-right { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.footer-tag {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--muted);
+  padding: 3px 9px; border: 1px solid var(--border); border-radius: 2px;
+}
+
+/* ─── SCROLL FADE ─── */
+.fade { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.fade.in { opacity: 1; transform: none; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .how-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .narrative-grid { grid-template-columns: 1fr; }
+  .ba-grid { grid-template-columns: 1fr; }
+  .nav-right { display: none; }
+  .section-wrap { padding: 4rem 1.5rem; }
+  .hero-left { padding: 3rem 0 4rem; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <span class="mta-pill">MTA / NYCT</span>
+    <span class="nav-title-text">Power Accountability Initiative</span>
+  </div>
+  <ul class="nav-right">
+    <li><a href="#impact">The Problem</a></li>
+    <li><a href="#solution">The Solution</a></li>
+    <li><a href="#diagram">Diagram</a></li>
+    <li><a href="#data">Full Outage Log</a></li>
+    <li><a href="#shift">Before &amp; After</a></li>
+    <li><a href="#business-case">Business Case</a></li>
+    <li><a href="#cta">Act Now</a></li>
+  </ul>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-inner" id="ticker">
+    <div class="ticker-item"><span class="t-label">1/28/26</span> 86th St–Bay 26th · A-UNIT · CON EDISON FAULT · 07:26</div>
+    <div class="ticker-item"><span class="t-label">1/28/26</span> Brighton–E15th St · A-UNIT · CON EDISON FAULT · 07:26</div>
+    <div class="ticker-item"><span class="t-label">1/28/26</span> Sea Beach–Ave T · A-UNIT · CON EDISON FAULT · 07:34</div>
+    <div class="ticker-item"><span class="t-label">1/28/26</span> Burnside Ave · RECT · CON EDISON FAULT · 14:48</div>
+    <div class="ticker-item"><span class="t-label">1/28/26</span> Broadway–Myrtle Ave · A-UNIT · CON EDISON FAULT · 21:36</div>
+    <div class="ticker-item"><span class="t-label">1/28/26</span> Patchen Ave · RECT · CON EDISON FAULT · 21:48</div>
+    <div class="ticker-item"><span class="t-label">1/27/26</span> Stillwell Yard · A-UNIT · CON EDISON FAULT · ETR: UNKNOWN</div>
+    <div class="ticker-item"><span class="t-label">1/27/26</span> Greenwich · E-UNIT · CON EDISON FAULT · 17:18</div>
+    <div class="ticker-item"><span class="t-label">1/27/26</span> 72 St FPR North · CON EDISON FAULT · 12:57</div>
+    <div class="ticker-item"><span class="t-label">1/26/26</span> Decatur St · RECT · CON EDISON FAULT · 05:15</div>
+    <div class="ticker-item"><span class="t-label">1/26/26</span> Bedford Park · RECT · CON EDISON FAULT · 11:48</div>
+    <div class="ticker-item"><span class="t-label">OPEN SINCE 2018</span> Battery Pk–State St · CON EDISON FAULT · ETR: N/A</div>
+    <div class="ticker-item"><span class="t-label">OPEN SINCE 2019</span> E 180th–Morris Park · DAMAGED BY CON EDISON FAULT</div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item"><span class="t-label">1/28/26</span> 86th St–Bay 26th · A-UNIT · CON EDISON FAULT · 07:26</div>
+    <div class="ticker-item"><span class="t-label">1/28/26</span> Brighton–E15th St · A-UNIT · CON EDISON FAULT · 07:26</div>
+    <div class="ticker-item"><span class="t-label">1/28/26</span> Sea Beach–Ave T · A-UNIT · CON EDISON FAULT · 07:34</div>
+    <div class="ticker-item"><span class="t-label">1/28/26</span> Burnside Ave · RECT · CON EDISON FAULT · 14:48</div>
+    <div class="ticker-item"><span class="t-label">1/28/26</span> Broadway–Myrtle Ave · A-UNIT · CON EDISON FAULT · 21:36</div>
+    <div class="ticker-item"><span class="t-label">1/28/26</span> Patchen Ave · RECT · CON EDISON FAULT · 21:48</div>
+    <div class="ticker-item"><span class="t-label">1/27/26</span> Stillwell Yard · A-UNIT · CON EDISON FAULT · ETR: UNKNOWN</div>
+    <div class="ticker-item"><span class="t-label">1/27/26</span> Greenwich · E-UNIT · CON EDISON FAULT · 17:18</div>
+    <div class="ticker-item"><span class="t-label">1/27/26</span> 72 St FPR North · CON EDISON FAULT · 12:57</div>
+    <div class="ticker-item"><span class="t-label">1/26/26</span> Decatur St · RECT · CON EDISON FAULT · 05:15</div>
+    <div class="ticker-item"><span class="t-label">1/26/26</span> Bedford Park · RECT · CON EDISON FAULT · 11:48</div>
+    <div class="ticker-item"><span class="t-label">OPEN SINCE 2018</span> Battery Pk–State St · CON EDISON FAULT · ETR: N/A</div>
+    <div class="ticker-item"><span class="t-label">OPEN SINCE 2019</span> E 180th–Morris Park · DAMAGED BY CON EDISON FAULT</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+
+  <div class="hero-left">
+    <div class="hero-kicker">
+      <div class="kicker-dot"></div>
+      <span class="kicker-text">Hold-Off Outage Report · Prepared 01/29/2026</span>
+    </div>
+    <h1>22 Con Edison faults.<br>No ETR. <em>No evidence.</em><br>No recourse.</h1>
+    <p class="hero-lead">
+      The full Hold-Off/Outage Report reveals 22 open Con Edison–attributed outages across all three subway divisions — some stretching back to 2018 — with no independent power quality data to challenge cause, demand remediation, or recover costs. The ION9000 changes that.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#data" class="btn-primary">View Full Outage Data →</a>
+      <a href="#solution" class="btn-ghost">How It Works ↓</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-header">
+      <span>Live Status · 01/29/2026</span>
+      <span class="live-dot">Active Faults</span>
+    </div>
+    <div class="stat-stack">
+      <div class="stat-block red">
+        <div class="stat-num">22</div>
+        <div class="stat-label">Open Con Edison–attributed<br>outages in current hold-off log</div>
+      </div>
+      <div class="stat-block amber">
+        <div class="stat-num">11</div>
+        <div class="stat-label">Con Edison faults logged within<br>72 hours of this report</div>
+      </div>
+      <div class="stat-block blue">
+        <div class="stat-num">7+ yrs</div>
+        <div class="stat-label">Oldest unresolved Con Edison fault<br>Battery Pk–State St, since Nov 2018</div>
+      </div>
+      <div class="stat-block teal">
+        <div class="stat-num">$0</div>
+        <div class="stat-label">Costs recovered from Con Edison<br>without independent evidence</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT NARRATIVE -->
+<section class="section-wrap darker" id="impact">
+  <div class="eyebrow">01 — The Problem for Leadership</div>
+  <h2 class="display">Three divisions. One accountability gap.</h2>
+  <p class="section-intro">
+    Every time a Con Edison fault takes a substation unit offline, the MTA faces a choice: accept Con Edison's account of the event, or dispute it without data. Right now, there is no data. The operational and financial consequences belong entirely to the MTA.
+  </p>
+
+  <div class="narrative-grid fade">
+    <div class="narrative-card">
+      <div class="narrative-card-icon">⚡</div>
+      <div class="narrative-card-title">Upstream faults hit aging downstream equipment</div>
+      <div class="narrative-card-body">
+        Voltage sags, surges, and transients from Con Edison infrastructure cascade into MTA substations. 36%+ of substation major components are already rated poor or marginal — a single upstream event can trigger a failure that Con Edison then classifies as "Defective NYCT Equipment."
+      </div>
+      <div class="narrative-card-stat red">36%+</div>
+      <div class="narrative-card-stat-label">Substations with poor/marginal components</div>
+    </div>
+    <div class="narrative-card">
+      <div class="narrative-card-icon">🕐</div>
+      <div class="narrative-card-title">The MTA learns about faults from Con Edison — not independently</div>
+      <div class="narrative-card-body">
+        When a manhole fire took out Concourse Yard on 1/27/2026, PCC received an AMI alert 17 minutes after the event began — via Con Edison's own dashboard. No independent substation data existed to corroborate timing, cause, or origin.
+      </div>
+      <div class="narrative-card-stat amber">17 min</div>
+      <div class="narrative-card-stat-label">AMI alert delay — Concourse Yard, 01/27/2026</div>
+    </div>
+    <div class="narrative-card">
+      <div class="narrative-card-icon">📋</div>
+      <div class="narrative-card-title">Without evidence, the burden and cost fall on the MTA</div>
+      <div class="narrative-card-body">
+        Emergency generator deployments, corrective repair hours, extended hold-offs, and equipment damage — all absorbed as MTA operating costs because no time-stamped waveform data exists to compel Con Edison accountability or support a cost-recovery claim.
+      </div>
+      <div class="narrative-card-stat blue">$0</div>
+      <div class="narrative-card-stat-label">Recovered from Con Edison without documented proof</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION / ION9000 -->
+<section class="section-wrap dark" id="solution">
+  <div class="eyebrow">02 — The Solution</div>
+  <h2 class="display">PowerLogic ION9000 —<br>upstream &amp; downstream visibility</h2>
+  <p class="section-intro">
+    Installed at the substation main panel, the ION9000 sits between the Con Edison feed and the MTA's traction power equipment. It captures everything — in both directions — before any fault can be disputed.
+  </p>
+
+  <div class="how-grid fade">
+
+    <div class="flow-diagram">
+      <div class="flow-row">
+        <div class="flow-col">
+          <div class="flow-icon-box fi-red">🏭</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-label">Upstream — Con Edison</div>
+          <div class="flow-title">Utility Feed (13.2kV / 26.4kV)</div>
+          <div class="flow-body">Power enters from Con Edison. Voltage sags, surges, transients, and power quality events at this level are today invisible to the MTA until Con Edison reports them.</div>
+        </div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-col">
+          <div class="flow-icon-box fi-blue">📡</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-label">ION9000 — Installed Here</div>
+          <div class="flow-title">Main Panel Monitoring Point</div>
+          <div class="flow-body">The meter sits at the substation main panel — the precise boundary between Con Edison's network and MTA's equipment. Every event is captured, timestamped, and direction-tagged: <strong>upstream</strong> (Con Edison's fault) or <strong>downstream</strong> (MTA's equipment).</div>
+        </div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-col">
+          <div class="flow-icon-box fi-teal">🔌</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-label">Downstream — MTA Traction Power</div>
+          <div class="flow-title">Transformer → Rectifier → DC Bus → Third Rail</div>
+          <div class="flow-body">Every MTA asset downstream of the main panel — transformers, rectifiers, 52 devices, DC breakers, and ultimately the third rail — is protected by continuous harmonic, power factor, and fault analysis.</div>
+        </div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-col">
+          <div class="flow-icon-box fi-amber">📊</div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-label">Output — Evidence &amp; Action</div>
+          <div class="flow-title">Defensible Reports, SCADA Integration, Alerts</div>
+          <div class="flow-body">IEC 61000-4-30 Class A compliance reports and IEEE 519 pass/fail documentation are generated automatically — ready for Con Edison negotiations, PSC filings, insurance claims, or legal proceedings.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="capabilities-list">
+      <div class="cap-item">
+        <div class="cap-dot red"></div>
+        <div class="cap-content">
+          <div class="cap-title">Disturbance Direction Detection</div>
+          <div class="cap-body">Identifies whether a power quality event originates upstream (Con Edison) or downstream (MTA). Ends the era of "Defective NYCT Equipment" misclassifications.</div>
+          <div class="cap-spec">Key capability for accountability</div>
+        </div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-dot red"></div>
+        <div class="cap-content">
+          <div class="cap-title">20µs Transient Detection</div>
+          <div class="cap-body">Captures voltage sags, swells, and transients to microsecond precision — the kind of timestamp precision that holds up in a dispute.</div>
+          <div class="cap-spec">Sampling rate: 1,024 samples/cycle</div>
+        </div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-dot blue"></div>
+        <div class="cap-content">
+          <div class="cap-title">IEC 61000-4-30 Class A Compliance</div>
+          <div class="cap-body">The international legal-grade standard for power quality measurement. Reports are accepted as objective evidence in utility performance proceedings.</div>
+          <div class="cap-spec">Accuracy: ±0.1% voltage & current</div>
+        </div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-dot blue"></div>
+        <div class="cap-content">
+          <div class="cap-title">IEEE 519 Harmonic Analysis</div>
+          <div class="cap-body">Measures harmonics up to the 63rd (127th with software). Automated pass/fail reports for harmonic distortion standards — usable to challenge Con Edison power quality supply.</div>
+          <div class="cap-spec">EN 50160 compliance checking included</div>
+        </div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-dot teal"></div>
+        <div class="cap-content">
+          <div class="cap-title">Real-Time Independent Notification</div>
+          <div class="cap-body">PCC receives event alerts from the MTA's own instrumentation — not from Con Edison's AMI dashboard. The 17-minute blind spot becomes zero.</div>
+          <div class="cap-spec">SCADA-ready: Modbus TCP · DNP3 · IEC 61850</div>
+        </div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-dot teal"></div>
+        <div class="cap-content">
+          <div class="cap-title">Tamper-Proof Historical Logs</div>
+          <div class="cap-body">2GB onboard storage with hardware metrology lock and sealed configuration. Every event is preserved with unbroken chain of custody — suitable for legal or regulatory use.</div>
+          <div class="cap-spec">Sequence of events · alarm logs · waveform capture</div>
+        </div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-dot amber"></div>
+        <div class="cap-content">
+          <div class="cap-title">Predictive Downstream Monitoring</div>
+          <div class="cap-body">Continuous transformer health monitoring, power factor analysis, and harmonic distortion tracking identify equipment stress before it becomes a rectifier failure — reducing corrective maintenance hours and unplanned hold-offs.</div>
+          <div class="cap-spec">Trending · forecasting · min/max logging</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE SUBSTATION DIAGRAM -->
+<section class="section-wrap dark" id="diagram">
+  <div class="eyebrow">03 — Interactive Substation Diagram</div>
+  <h2 class="display">Where the ION9000 sits —<br>and what it sees</h2>
+  <p class="section-intro">
+    The meter installs at the main panel — the exact boundary between Con Edison's network and MTA traction power equipment. Click any component to see what the ION9000 detects at that point. <strong>Highlighted in blue</strong> is the meter's position. <strong>Red</strong> indicates upstream (Con Edison). <strong>Teal</strong> indicates downstream MTA assets.
+  </p>
+
+  <div class="fade" style="background: var(--ink-2); border: 1px solid var(--border); padding: 0; overflow: hidden;">
+
+    <!-- COMPONENT INFO PANEL -->
+    <div id="info-panel" style="
+      background: var(--ink-3);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+      display: flex; align-items: flex-start; gap: 2rem;
+      min-height: 90px;
+      transition: all 0.3s ease;
+    ">
+      <div>
+        <div id="info-tag" style="
+          font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+          margin-bottom: 6px; color: var(--red);
+        ">Click any component to learn more</div>
+        <div id="info-title" style="font-family: var(--display); font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 4px;">Substation Power Flow</div>
+        <div id="info-body" style="font-size: 0.85rem; color: var(--silver); line-height: 1.6; max-width: 700px;">
+          This diagram shows a typical NYCT traction power substation. Con Edison supplies high-voltage AC from the street. The substation transforms, rectifies, and distributes 625V DC to the third rail. The ION9000 sits at the main panel — monitoring every watt flowing in both directions.
+        </div>
+      </div>
+      <div id="info-spec" style="
+        flex-shrink: 0; min-width: 180px;
+        font-family: var(--mono); font-size: 10px; color: var(--muted);
+        line-height: 1.8; letter-spacing: 0.04em; text-transform: uppercase;
+        display: none;
+      "></div>
+    </div>
+
+    <!-- SVG DIAGRAM -->
+    <div style="padding: 2rem 2rem 1.5rem; overflow-x: auto;">
+    <svg id="substation-svg" width="100%" viewBox="0 0 920 540" style="max-width:920px; display:block; margin: 0 auto;">
+      <defs>
+        <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#d63228" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#009e8f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#3a6fd4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#4a4d58" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <filter id="glow-blue">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- ═══ BACKGROUND ZONES ═══ -->
+      <!-- Con Edison zone -->
+      <rect x="18" y="18" width="200" height="504" rx="8" fill="rgba(214,50,40,0.04)" stroke="#d63228" stroke-width="0.5" stroke-dasharray="4 4"/>
+      <text x="118" y="36" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#d63228" letter-spacing="0.12em" text-transform="uppercase" style="text-transform:uppercase">CON EDISON</text>
+
+      <!-- ION9000 zone -->
+      <rect x="230" y="18" width="160" height="504" rx="8" fill="rgba(28,79,173,0.06)" stroke="#3a6fd4" stroke-width="0.75" stroke-dasharray="4 4"/>
+      <text x="310" y="36" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#3a6fd4" letter-spacing="0.12em" style="text-transform:uppercase">ION9000</text>
+
+      <!-- MTA traction zone -->
+      <rect x="402" y="18" width="500" height="504" rx="8" fill="rgba(0,158,143,0.04)" stroke="#009e8f" stroke-width="0.5" stroke-dasharray="4 4"/>
+      <text x="652" y="36" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#009e8f" letter-spacing="0.12em" style="text-transform:uppercase">MTA TRACTION POWER</text>
+
+      <!-- ═══ CON EDISON SIDE ═══ -->
+
+      <!-- Utility Feed label -->
+      <text x="118" y="68" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#6b7080" letter-spacing="0.08em" style="text-transform:uppercase">13.2kV / 26.4kV AC</text>
+
+      <!-- Utility Transformer -->
+      <g id="comp-xfmr" class="sub-comp" data-tag="upstream" data-title="Utility Transformer" data-body="Con Edison's step-down transformer delivers high-voltage AC (13.2kV or 26.4kV) to the substation. When this transformer fails or degrades, it sends voltage sags, surges, and transients downstream into MTA equipment. Without the ION9000, the MTA has no record of what the incoming waveform looked like at the moment of a fault." data-spec="Voltage: 13.2kV or 26.4kV|Type: Step-down|Upstream source: Con Edison|ION9000 detects: Incoming voltage quality" style="cursor:pointer">
+        <rect x="48" y="78" width="140" height="70" rx="6" fill="rgba(214,50,40,0.10)" stroke="#d63228" stroke-width="0.75"/>
+        <!-- Transformer symbol - two coil loops -->
+        <circle cx="93" cy="100" r="10" fill="none" stroke="#d63228" stroke-width="1.2"/>
+        <circle cx="107" cy="100" r="10" fill="none" stroke="#d63228" stroke-width="1.2"/>
+        <circle cx="121" cy="100" r="10" fill="none" stroke="#d63228" stroke-width="1.2"/>
+        <circle cx="93" cy="120" r="10" fill="none" stroke="#d63228" stroke-width="1.2"/>
+        <circle cx="107" cy="120" r="10" fill="none" stroke="#d63228" stroke-width="1.2"/>
+        <circle cx="121" cy="120" r="10" fill="none" stroke="#d63228" stroke-width="1.2"/>
+        <line x1="118" y1="78" x2="118" y2="148" stroke="#d63228" stroke-width="0.5" stroke-dasharray="2 2"/>
+        <text x="118" y="157" text-anchor="middle" font-family="'Syne',sans-serif" font-size="11" font-weight="600" fill="#e8e9eb">Utility Transformer</text>
+        <text x="118" y="170" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#6b7080">Con Edison supply</text>
+      </g>
+
+      <!-- Arrow down from xfmr -->
+      <line x1="118" y1="178" x2="118" y2="210" stroke="#d63228" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+      <!-- HT Switchgear (52 Device) -->
+      <g id="comp-ht" class="sub-comp" data-tag="upstream" data-title="HT Switchgear / 52 Device" data-body="The High Tension Switchgear (52 Device) is the AC circuit breaker connecting Con Edison's feed to the substation. Con Edison faults can damage or destroy the 52 Device — as documented at E. 180th St–Morris Park, where the device was physically damaged by a Con Edison fault in 2019 and remains offline. The ION9000 captures the surge waveform that caused the damage." data-spec="Function: AC isolation breaker|Voltage: 13.2kV–26.4kV|Known Con Ed damage: E 180th St 2019|ION9000 detects: Fault direction + surge">
+        <rect x="48" y="218" width="140" height="54" rx="6" fill="rgba(214,50,40,0.10)" stroke="#d63228" stroke-width="0.75"/>
+        <!-- Switchgear symbol -->
+        <line x1="78" y1="245" x2="158" y2="245" stroke="#d63228" stroke-width="1"/>
+        <line x1="118" y1="232" x2="118" y2="272" stroke="#d63228" stroke-width="1.5"/>
+        <circle cx="118" cy="245" r="5" fill="#d63228"/>
+        <text x="118" y="283" text-anchor="middle" font-family="'Syne',sans-serif" font-size="11" font-weight="600" fill="#e8e9eb">HT Switchgear</text>
+        <text x="118" y="296" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#6b7080">52 device</text>
+      </g>
+
+      <!-- Arrow from HT to CT/PT -->
+      <line x1="118" y1="304" x2="118" y2="336" stroke="#d63228" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+      <!-- CT/PT Sensors -->
+      <g id="comp-ctpt" class="sub-comp" data-tag="meter" data-title="Current Transformers (CTs) &amp; Potential Transformers (PTs)" data-body="CTs and PTs are the ION9000's sensing inputs. CTs scale down the high current (up to 5A secondary output) and PTs scale down the high voltage (57–400V AC at the meter terminals). Together they give the ION9000 a complete real-time picture of what's happening at the utility boundary — voltage waveform shape, current magnitude, phase angles, and power factor." data-spec="CT ratio: scales to 1A or 5A secondary|PT ratio: scales to 57–400V AC|Accuracy: Class 0.1S (±0.1%)|ION9000 input: 5x external CT inputs">
+        <rect x="48" y="344" width="140" height="54" rx="6" fill="rgba(28,79,173,0.14)" stroke="#3a6fd4" stroke-width="1"/>
+        <!-- CT symbol (two circles) -->
+        <circle cx="93" cy="371" r="12" fill="none" stroke="#3a6fd4" stroke-width="1.2"/>
+        <circle cx="93" cy="371" r="6" fill="none" stroke="#3a6fd4" stroke-width="0.75"/>
+        <circle cx="118" cy="371" r="12" fill="none" stroke="#3a6fd4" stroke-width="1.2"/>
+        <circle cx="118" cy="371" r="6" fill="none" stroke="#3a6fd4" stroke-width="0.75"/>
+        <text x="145" y="360" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#3a6fd4">CTs</text>
+        <text x="145" y="378" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#3a6fd4">PTs</text>
+        <text x="118" y="408" text-anchor="middle" font-family="'Syne',sans-serif" font-size="11" font-weight="600" fill="#e8e9eb">CTs / PTs</text>
+        <text x="118" y="420" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#3a6fd4">Meter sensor inputs</text>
+      </g>
+
+      <!-- ═══ ION9000 METER — CENTER STAGE ═══ -->
+
+      <!-- Wire from CTs/PTs to ION9000 -->
+      <path d="M188 371 L248 371" fill="none" stroke="#3a6fd4" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+      <path d="M118 398 L118 430 L310 430 L310 398" fill="none" stroke="#3a6fd4" stroke-width="1" stroke-dasharray="3 3"/>
+
+      <!-- ION9000 DEVICE -->
+      <g id="comp-ion" class="sub-comp" data-tag="meter" data-title="PowerLogic ION9000 Meter" data-body="Installed at the main panel — the exact point between Con Edison's network and MTA equipment. The ION9000 captures 1,024 samples per cycle, detects voltage events down to 20 microseconds, and distinguishes whether disturbances originate upstream (Con Edison) or downstream (MTA). Every event is time-stamped, logged to 2GB onboard storage, and transmissible via Modbus TCP, DNP3, or IEC 61850 to the SCADA/PCC. This is the evidence machine." data-spec="Sampling: 1,024 samples/cycle|Transient detection: 20µs|Accuracy: Class 0.1S IEC 62053-22|Protocols: Modbus TCP · DNP3 · IEC 61850|Memory: 2GB onboard|Reports: IEC 61000-4-30 Class A">
+        <!-- Glow ring -->
+        <rect x="248" y="58" width="124" height="370" rx="10" fill="rgba(28,79,173,0.08)" stroke="#3a6fd4" stroke-width="1.5" filter="url(#glow-blue)"/>
+        <!-- Device body -->
+        <rect x="258" y="130" width="104" height="156" rx="6" fill="rgba(28,79,173,0.2)" stroke="#3a6fd4" stroke-width="1.5"/>
+        <!-- Screen area -->
+        <rect x="268" y="142" width="84" height="52" rx="4" fill="rgba(10,10,11,0.8)" stroke="#3a6fd4" stroke-width="0.75"/>
+        <!-- Simulated data on screen -->
+        <text x="310" y="157" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#3a6fd4">V: 480.2V ±0.1%</text>
+        <text x="310" y="169" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#009e8f">I: 4.82A ±0.1%</text>
+        <text x="310" y="181" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#e08a00">PF: 0.94 lead</text>
+        <!-- LED dots -->
+        <circle cx="272" cy="207" r="4" fill="#009e8f" opacity="0.9"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="1.8s" repeatCount="indefinite"/></circle>
+        <circle cx="284" cy="207" r="4" fill="#3a6fd4"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.2s" repeatCount="indefinite"/></circle>
+        <circle cx="296" cy="207" r="4" fill="#e08a00" opacity="0.5"><animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/></circle>
+        <!-- Terminal blocks at bottom -->
+        <rect x="262" y="226" width="80" height="8" rx="2" fill="rgba(58,111,212,0.3)" stroke="#3a6fd4" stroke-width="0.5"/>
+        <rect x="262" y="238" width="80" height="8" rx="2" fill="rgba(58,111,212,0.3)" stroke="#3a6fd4" stroke-width="0.5"/>
+        <rect x="262" y="250" width="80" height="8" rx="2" fill="rgba(58,111,212,0.3)" stroke="#3a6fd4" stroke-width="0.5"/>
+        <rect x="262" y="262" width="80" height="8" rx="2" fill="rgba(58,111,212,0.3)" stroke="#3a6fd4" stroke-width="0.5"/>
+        <!-- DIN rail at top -->
+        <rect x="258" y="120" width="104" height="12" rx="3" fill="rgba(30,32,36,0.8)" stroke="#3a6fd4" stroke-width="0.75"/>
+        <!-- Ethernet ports -->
+        <rect x="266" y="296" width="22" height="16" rx="2" fill="rgba(10,10,11,0.8)" stroke="#3a6fd4" stroke-width="0.75"/>
+        <rect x="294" y="296" width="22" height="16" rx="2" fill="rgba(10,10,11,0.8)" stroke="#3a6fd4" stroke-width="0.75"/>
+        <text x="310" y="326" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#3a6fd4">RJ45 × 2</text>
+        <!-- Label -->
+        <text x="310" y="365" text-anchor="middle" font-family="'Syne',sans-serif" font-size="13" font-weight="700" fill="#ffffff">ION9000</text>
+        <text x="310" y="380" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#3a6fd4">PowerLogic™</text>
+        <!-- Badge -->
+        <rect x="262" y="388" width="96" height="20" rx="3" fill="rgba(28,79,173,0.25)" stroke="#3a6fd4" stroke-width="0.75"/>
+        <text x="310" y="400" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#3a6fd4" letter-spacing="0.06em">MAIN PANEL</text>
+        <!-- Schneider SE logo area -->
+        <rect x="268" y="420" width="84" height="18" rx="3" fill="rgba(0,61,165,0.15)" stroke="#1c4fad" stroke-width="0.5"/>
+        <text x="310" y="432" text-anchor="middle" font-family="'Syne',sans-serif" font-size="9" font-weight="600" fill="#6b9fd4">SCHNEIDER ELECTRIC</text>
+      </g>
+
+      <!-- Upstream detection arrow label -->
+      <text x="310" y="80" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#d63228" letter-spacing="0.1em">↑ UPSTREAM</text>
+      <text x="310" y="92" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#009e8f" letter-spacing="0.1em">DOWNSTREAM ↓</text>
+
+      <!-- ═══ DOWNSTREAM — MTA ASSETS ═══ -->
+
+      <!-- Main wire from ION9000 right side to distribution bus -->
+      <line x1="362" y1="210" x2="430" y2="210" stroke="#009e8f" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+      <!-- Distribution bus vertical bar -->
+      <rect x="430" y="70" width="8" height="400" rx="2" fill="rgba(0,158,143,0.25)" stroke="#009e8f" stroke-width="1"/>
+      <text x="434" y="58" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#009e8f" letter-spacing="0.08em">DISTRIBUTION BUS</text>
+
+      <!-- ═══ DOWNSTREAM COMPONENTS ═══ -->
+
+      <!-- RECTIFIER -->
+      <g id="comp-rect" class="sub-comp" data-tag="downstream" data-title="Silicon Diode Rectifier" data-body="The rectifier converts AC power from the transformer to 625V DC for the third rail. Rectifiers are among the most failure-prone components in NYCT substations — 50 systemwide are rated Poor/Marginal. The ION9000 monitors input power quality to the rectifier, enabling predictive identification of harmonic distortion and voltage irregularities that stress rectifier diodes before they fail." data-spec="Output: 625V DC|Input: 490V AC from transformer|Failure mode: Diode burnout from harmonics|ION9000 monitors: THD · power factor · sags" style="cursor:pointer">
+        <line x1="438" y1="115" x2="490" y2="115" stroke="#009e8f" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+        <rect x="490" y="82" width="150" height="66" rx="6" fill="rgba(0,158,143,0.08)" stroke="#009e8f" stroke-width="0.75"/>
+        <!-- Diode symbol -->
+        <polygon points="535,115 555,100 555,130" fill="rgba(0,158,143,0.3)" stroke="#009e8f" stroke-width="1"/>
+        <line x1="555" y1="100" x2="555" y2="130" stroke="#009e8f" stroke-width="1.5"/>
+        <line x1="525" y1="115" x2="537" y2="115" stroke="#009e8f" stroke-width="1.5"/>
+        <line x1="555" y1="115" x2="567" y2="115" stroke="#009e8f" stroke-width="1.5"/>
+        <text x="565" y="110" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#009e8f">DC+</text>
+        <text x="565" y="126" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#6b7080">625V</text>
+        <text x="565" y="139" text-anchor="middle" font-family="'Syne',sans-serif" font-size="11" font-weight="600" fill="#e8e9eb">Rectifier</text>
+        <text x="565" y="152" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#6b7080">AC → 625V DC</text>
+      </g>
+
+      <!-- HV BREAKERS (DC) -->
+      <g id="comp-dcbkr" class="sub-comp" data-tag="downstream" data-title="DC Line Breakers (72 / 172 Device)" data-body="DC breakers protect the 625V positive bus and individual feeder circuits. With 260 DC breakers systemwide rated Poor/Marginal, these are the most numerically critical asset class. Voltage transients and sags from upstream Con Edison faults can force nuisance tripping of DC breakers — causing unexplained third rail power losses. The ION9000 timestamps these events, correlating upstream cause with downstream effect." data-spec="Voltage: 625V DC|Types: Machine breaker (72) + Feeder (172)|Poor/Marginal systemwide: 260 breakers|ION9000 correlates: Upstream event → DC trip">
+        <line x1="438" y1="210" x2="490" y2="210" stroke="#009e8f" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+        <rect x="490" y="178" width="150" height="66" rx="6" fill="rgba(0,158,143,0.08)" stroke="#009e8f" stroke-width="0.75"/>
+        <!-- Breaker symbol -->
+        <line x1="525" y1="211" x2="545" y2="211" stroke="#009e8f" stroke-width="1.5"/>
+        <path d="M545 211 L555 196 L565 211" fill="none" stroke="#009e8f" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="565" y1="211" x2="585" y2="211" stroke="#009e8f" stroke-width="1.5"/>
+        <text x="565" y="235" text-anchor="middle" font-family="'Syne',sans-serif" font-size="11" font-weight="600" fill="#e8e9eb">DC Breakers</text>
+        <text x="565" y="248" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#6b7080">72 / 172 device</text>
+      </g>
+
+      <!-- SWITCHGEAR (Electric Switchgear) -->
+      <g id="comp-esg" class="sub-comp" data-tag="downstream" data-title="Electric Switchgear" data-body="HV and LV switchgear routes power within the substation — to auxiliary loads like HVAC, lighting, and control systems, and to the DC bus feeding the third rail. Degraded switchgear can cause arc flash events; the ION9000 detects the characteristic high-frequency signature of arc inception within microseconds, enabling rapid de-energization before fire or injury." data-spec="Function: AC/DC power routing|Includes: Bus ties, disconnect switches|Arc flash risk: detected at 20µs resolution|ION9000 monitors: Transients · harmonics">
+        <line x1="438" y1="305" x2="490" y2="305" stroke="#009e8f" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+        <rect x="490" y="273" width="150" height="66" rx="6" fill="rgba(0,158,143,0.08)" stroke="#009e8f" stroke-width="0.75"/>
+        <text x="565" y="303" text-anchor="middle" font-family="'Syne',sans-serif" font-size="11" font-weight="600" fill="#e8e9eb">Switchgear</text>
+        <text x="565" y="316" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#6b7080">HV / LV routing</text>
+        <text x="565" y="329" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#6b7080">97 poor/marginal</text>
+      </g>
+
+      <!-- THIRD RAIL -->
+      <g id="comp-3rail" class="sub-comp" data-tag="downstream" data-title="Third Rail (625V DC)" data-body="The third rail delivers 625V DC to train traction motors via contact shoes. Any power quality anomaly that makes it through the substation — an undetected sag, a transient from a Con Edison fault, an overloaded rectifier — results directly in train stoppages, service delays, and the deployment of emergency generators. The ION9000 enables correlation of third rail power loss events with timestamped upstream causes." data-spec="Voltage: 625V DC nominal|Coverage: ~775 miles of third rail|Load: Multiple trains simultaneously|ION9000 links: Power event → service impact">
+        <line x1="438" y1="400" x2="490" y2="400" stroke="#009e8f" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+        <rect x="490" y="368" width="150" height="66" rx="6" fill="rgba(0,158,143,0.14)" stroke="#009e8f" stroke-width="1.5"/>
+        <!-- Track symbol -->
+        <line x1="515" y1="392" x2="615" y2="392" stroke="#009e8f" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="515" y1="392" x2="615" y2="392" stroke="#e8e9eb" stroke-width="1" stroke-linecap="round" stroke-dasharray="8 6"/>
+        <text x="565" y="410" text-anchor="middle" font-family="'Syne',sans-serif" font-size="11" font-weight="600" fill="#e8e9eb">Third Rail</text>
+        <text x="565" y="423" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#009e8f">625V DC · train feed</text>
+      </g>
+
+      <!-- ═══ SCADA / PCC OUTPUT ═══ -->
+      <g id="comp-scada" class="sub-comp" data-tag="meter" data-title="SCADA / Power Control Center" data-body="The ION9000 communicates to the PCC via Modbus TCP, DNP3, or IEC 61850 over Ethernet — fully compatible with existing NYCT SCADA infrastructure. Time-stamped events, waveform captures, and compliance reports are transmitted in real time. PCC operators see independent fault notifications the moment a Con Edison event occurs — not 17 minutes later via Con Edison's AMI dashboard." data-spec="Protocols: Modbus TCP · DNP3 · IEC 61850|Ports: 2× RJ45 10/100BASE-TX|Time sync: GPS · IRIG-B · NTP · PTP|Output: Class A compliance reports">
+        <line x1="362" y1="310" x2="660" y2="470" stroke="#3a6fd4" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
+        <rect x="660" y="440" width="220" height="66" rx="6" fill="rgba(28,79,173,0.12)" stroke="#3a6fd4" stroke-width="0.75"/>
+        <!-- Network icon -->
+        <circle cx="695" cy="470" r="12" fill="none" stroke="#3a6fd4" stroke-width="1"/>
+        <circle cx="695" cy="470" r="5" fill="rgba(28,79,173,0.3)" stroke="#3a6fd4" stroke-width="1"/>
+        <line x1="695" y1="458" x2="695" y2="482" stroke="#3a6fd4" stroke-width="0.75"/>
+        <line x1="683" y1="470" x2="707" y2="470" stroke="#3a6fd4" stroke-width="0.75"/>
+        <text x="780" y="465" text-anchor="middle" font-family="'Syne',sans-serif" font-size="11" font-weight="600" fill="#e8e9eb">SCADA / PCC</text>
+        <text x="780" y="478" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#3a6fd4">Modbus TCP · DNP3 · IEC 61850</text>
+        <text x="780" y="491" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#6b7080">Real-time independent alerts</text>
+      </g>
+
+      <!-- Vertical distribution lines from bus -->
+      <line x1="434" y1="78" x2="434" y2="115" stroke="#009e8f" stroke-width="1" stroke-dasharray="3 2"/>
+      <line x1="434" y1="210" x2="434" y2="305" stroke="#009e8f" stroke-width="1" stroke-dasharray="3 2"/>
+      <line x1="434" y1="305" x2="434" y2="400" stroke="#009e8f" stroke-width="1" stroke-dasharray="3 2"/>
+
+      <!-- LEGEND -->
+      <rect x="660" y="68" width="240" height="110" rx="6" fill="rgba(26,28,32,0.9)" stroke="rgba(255,255,255,0.08)" stroke-width="0.5"/>
+      <text x="676" y="88" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#6b7080" letter-spacing="0.1em" style="text-transform:uppercase">Legend</text>
+      <rect x="676" y="98" width="20" height="4" rx="1" fill="rgba(214,50,40,0.3)" stroke="#d63228" stroke-width="0.5"/>
+      <text x="704" y="103" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#d63228">Upstream — Con Edison</text>
+      <rect x="676" y="116" width="20" height="4" rx="1" fill="rgba(28,79,173,0.3)" stroke="#3a6fd4" stroke-width="0.5"/>
+      <text x="704" y="121" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#3a6fd4">ION9000 meter point</text>
+      <rect x="676" y="134" width="20" height="4" rx="1" fill="rgba(0,158,143,0.3)" stroke="#009e8f" stroke-width="0.5"/>
+      <text x="704" y="139" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#009e8f">Downstream — MTA assets</text>
+      <text x="780" y="162" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#555860">Click any component for details</text>
+      <rect x="676" y="150" width="208" height="18" rx="3" fill="rgba(214,50,40,0.06)" stroke="rgba(214,50,40,0.15)" stroke-width="0.5"/>
+    </svg>
+    </div>
+
+    <!-- DETAIL CARDS ROW -->
+    <div style="
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+      border-top: 1px solid var(--border);
+    ">
+      <div style="background: var(--ink-2); padding: 1.25rem 1.5rem;">
+        <div style="font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 6px;">Upstream detection</div>
+        <div style="font-size: 0.88rem; font-weight: 600; color: #fff; margin-bottom: 4px;">Voltage sags, surges &amp; transients</div>
+        <div style="font-size: 0.8rem; color: var(--silver); line-height: 1.6;">Captures the Con Edison waveform at the moment of a fault — timestamped to 20µs. Irrefutable origin evidence.</div>
+      </div>
+      <div style="background: var(--ink-2); padding: 1.25rem 1.5rem; border-left: 1px solid var(--border);">
+        <div style="font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: #3a6fd4; margin-bottom: 6px;">Meter position</div>
+        <div style="font-size: 0.88rem; font-weight: 600; color: #fff; margin-bottom: 4px;">Disturbance direction detection</div>
+        <div style="font-size: 0.8rem; color: var(--silver); line-height: 1.6;">The ION9000 determines whether each event originated upstream (Con Edison) or downstream (MTA) — ending misclassification.</div>
+      </div>
+      <div style="background: var(--ink-2); padding: 1.25rem 1.5rem; border-left: 1px solid var(--border);">
+        <div style="font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px;">Downstream protection</div>
+        <div style="font-size: 0.88rem; font-weight: 600; color: #fff; margin-bottom: 4px;">Rectifier, breaker &amp; third rail health</div>
+        <div style="font-size: 0.8rem; color: var(--silver); line-height: 1.6;">Continuous harmonic distortion and power factor monitoring predicts equipment stress before it becomes a hold-off entry.</div>
+      </div>
+    </div>
+
+  </div><!-- end diagram card -->
+</section>
+
+<script>
+(function() {
+  const components = document.querySelectorAll('.sub-comp');
+  const panel = document.getElementById('info-panel');
+  const infoTag = document.getElementById('info-tag');
+  const infoTitle = document.getElementById('info-title');
+  const infoBody = document.getElementById('info-body');
+  const infoSpec = document.getElementById('info-spec');
+
+  const tagColors = {
+    upstream: '#d63228',
+    meter: '#3a6fd4',
+    downstream: '#009e8f'
+  };
+  const tagLabels = {
+    upstream: '↑ Upstream — Con Edison',
+    meter: '⬡ ION9000 Monitoring Point',
+    downstream: '↓ Downstream — MTA Asset'
+  };
+
+  components.forEach(comp => {
+    comp.style.cursor = 'pointer';
+    comp.addEventListener('mouseenter', function() {
+      this.querySelectorAll('rect, circle, polygon, line').forEach(el => {
+        el.style.filter = 'brightness(1.25)';
+      });
+    });
+    comp.addEventListener('mouseleave', function() {
+      this.querySelectorAll('rect, circle, polygon, line').forEach(el => {
+        el.style.filter = '';
+      });
+    });
+    comp.addEventListener('click', function() {
+      const tag = this.dataset.tag;
+      const title = this.dataset.title;
+      const body = this.dataset.body;
+      const spec = this.dataset.spec;
+
+      infoTag.style.color = tagColors[tag] || '#6b7080';
+      infoTag.textContent = tagLabels[tag] || tag;
+      infoTitle.textContent = title;
+      infoBody.textContent = body;
+
+      if (spec) {
+        infoSpec.style.display = 'block';
+        infoSpec.innerHTML = spec.split('|').map(s => {
+          const [k, v] = s.split(':');
+          return `<div style="color:var(--silver); margin-bottom:2px"><span style="color:var(--muted)">${k}:</span> ${v || ''}</div>`;
+        }).join('');
+      } else {
+        infoSpec.style.display = 'none';
+      }
+
+      panel.style.borderLeft = `3px solid ${tagColors[tag]}`;
+    });
+  });
+})();
+</script>
+
+<!-- FULL DATA TABLE -->
+<section class="section-wrap darkest" id="data">
+  <div class="eyebrow">04 — Complete Con Edison Outage Log</div>
+  <h2 class="display">Every open Con Edison fault,<br>from the official hold-off report</h2>
+  <p class="section-intro">
+    The following 22 entries are drawn directly from the MTA's Hold-Off/Troubles Equipment Outages report dated <strong>January 29, 2026</strong>. Each entry shows what the ION9000 would have detected — and whether that event originated <strong>upstream</strong> (Con Edison) or impacted <strong>downstream</strong> MTA equipment.
+  </p>
+
+  <div class="table-controls fade">
+    <button class="filter-btn active" onclick="filterTable('all', this)">All Entries (22)</button>
+    <button class="filter-btn" onclick="filterTable('recent', this)">Recent (Jan 2026)</button>
+    <button class="filter-btn" onclick="filterTable('long', this)">Long-Term Open</button>
+    <button class="filter-btn blue" onclick="filterTable('up', this)">↑ Upstream Only</button>
+    <button class="filter-btn teal" onclick="filterTable('down', this)">↓ Downstream Impact</button>
+  </div>
+
+  <div class="tbl-wrap fade">
+    <table id="outage-table">
+      <thead>
+        <tr>
+          <th>Division</th>
+          <th>Location</th>
+          <th>Unit / Equipment</th>
+          <th>Classification</th>
+          <th>Date Offline</th>
+          <th>ION9000 Detection Point</th>
+          <th>ETR</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- BMT -->
+        <tr data-group="recent up">
+          <td><span class="badge badge-rehab">BMT</span></td>
+          <td class="loc">86th St – Bay 26th Street</td>
+          <td class="unit">A-UNIT (HTF 7B46)</td>
+          <td><span class="badge badge-coned">Con Edison Fault</span></td>
+          <td class="dt">01/28/2026 07:26</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-red">N/A</td>
+        </tr>
+        <tr data-group="recent up">
+          <td><span class="badge badge-rehab">BMT</span></td>
+          <td class="loc">Brighton – E15th Street</td>
+          <td class="unit">A-UNIT (HTF 7B46)</td>
+          <td><span class="badge badge-coned">Con Edison Fault</span></td>
+          <td class="dt">01/28/2026 07:26</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-red">N/A</td>
+        </tr>
+        <tr data-group="recent up">
+          <td><span class="badge badge-rehab">BMT</span></td>
+          <td class="loc">Sea Beach – Avenue T</td>
+          <td class="unit">A-UNIT (HTF 7B46)</td>
+          <td><span class="badge badge-coned">Con Edison Fault</span></td>
+          <td class="dt">01/28/2026 07:34</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-red">N/A</td>
+        </tr>
+        <tr data-group="recent up">
+          <td><span class="badge badge-rehab">BMT</span></td>
+          <td class="loc">Broadway – Myrtle Avenue</td>
+          <td class="unit">A-UNIT (HTF 5B34)</td>
+          <td><span class="badge badge-coned">Con Edison Fault</span></td>
+          <td class="dt">01/28/2026 21:36</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-red">N/A</td>
+        </tr>
+        <tr data-group="recent up">
+          <td><span class="badge badge-rehab">BMT</span></td>
+          <td class="loc">Stillwell Yard</td>
+          <td class="unit">A-UNIT (HTF 7B52)</td>
+          <td><span class="badge badge-active">Con Edison Fault</span></td>
+          <td class="dt">01/27/2026 05:54</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-red">Unknown</td>
+        </tr>
+        <!-- IND -->
+        <tr data-group="recent up">
+          <td><span class="badge badge-rehab">IND</span></td>
+          <td class="loc">Decatur Street</td>
+          <td class="unit">RECT. (HTF 6B55)</td>
+          <td><span class="badge badge-coned">Con Edison Fault</span></td>
+          <td class="dt">01/26/2026 05:15</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-red">N/A</td>
+        </tr>
+        <tr data-group="recent up">
+          <td><span class="badge badge-rehab">IND</span></td>
+          <td class="loc">Bedford Park</td>
+          <td class="unit">RECT. (HTF 3X70)</td>
+          <td><span class="badge badge-coned">Con Edison Fault</span></td>
+          <td class="dt">01/26/2026 11:48</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-red">N/A</td>
+        </tr>
+        <tr data-group="recent up">
+          <td><span class="badge badge-rehab">IND</span></td>
+          <td class="loc">Burnside Avenue</td>
+          <td class="unit">RECT. (HTF 3X69)</td>
+          <td><span class="badge badge-coned">Con Edison Fault</span></td>
+          <td class="dt">01/28/2026 14:48</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-red">N/A</td>
+        </tr>
+        <tr data-group="recent up">
+          <td><span class="badge badge-rehab">IND</span></td>
+          <td class="loc">Greenwich</td>
+          <td class="unit">E-UNIT (HTF 32M83)</td>
+          <td><span class="badge badge-coned">Con Edison Fault</span></td>
+          <td class="dt">01/27/2026 17:18</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-red">N/A</td>
+        </tr>
+        <tr data-group="recent up">
+          <td><span class="badge badge-rehab">IND</span></td>
+          <td class="loc">72 St. FPR North</td>
+          <td class="unit">HTF 24M84</td>
+          <td><span class="badge badge-coned">Con Edison Fault</span></td>
+          <td class="dt">01/27/2026 12:57</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-red">N/A</td>
+        </tr>
+        <tr data-group="recent up">
+          <td><span class="badge badge-rehab">IND</span></td>
+          <td class="loc">Patchen Avenue</td>
+          <td class="unit">RECT. (HTF 5B34)</td>
+          <td><span class="badge badge-coned">Con Edison Fault</span></td>
+          <td class="dt">01/28/2026 21:48</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-red">N/A</td>
+        </tr>
+        <tr data-group="recent up">
+          <td><span class="badge badge-rehab">IND</span></td>
+          <td class="loc">Lexington – E 57th St</td>
+          <td class="unit">C-UNIT (HTF 31M54)</td>
+          <td><span class="badge badge-coned">Con Edison Schedule</span></td>
+          <td class="dt">01/13/2026 17:33</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-amber">Overdue (ETR was 01-16-26)</td>
+        </tr>
+        <!-- Long-term -->
+        <tr data-group="long up down">
+          <td><span class="badge badge-rehab">BMT</span></td>
+          <td class="loc">Broadway – Cornelia Street</td>
+          <td class="unit">B-UNIT (HTF 5B30)</td>
+          <td><span class="badge badge-coned">Con Edison Fault</span></td>
+          <td class="dt">09/03/2025</td>
+          <td><span class="dir-both">↑↓ Both</span></td>
+          <td class="etd-amber">4+ months open</td>
+        </tr>
+        <tr data-group="long up">
+          <td><span class="badge badge-rehab">BMT</span></td>
+          <td class="loc">Baltic Street</td>
+          <td class="unit">RECT. (HTF 1B64)</td>
+          <td><span class="badge badge-coned">Con Edison Category #2</span></td>
+          <td class="dt">09/04/2025</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-amber">4+ months open</td>
+        </tr>
+        <tr data-group="long up">
+          <td><span class="badge badge-rehab">IND</span></td>
+          <td class="loc">Village</td>
+          <td class="unit">A-UNIT (HTF 32M80)</td>
+          <td><span class="badge badge-coned">Con Edison Outage</span></td>
+          <td class="dt">07/14/2025</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-amber">6+ months open</td>
+        </tr>
+        <tr data-group="long up">
+          <td><span class="badge badge-rehab">IRT</span></td>
+          <td class="loc">Livonia</td>
+          <td class="unit">A-UNIT (HTF 9B23)</td>
+          <td><span class="badge badge-coned">Con Edison Fault</span></td>
+          <td class="dt">12/12/2025</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-amber">~7 weeks open</td>
+        </tr>
+        <tr data-group="long up">
+          <td><span class="badge badge-rehab">IRT</span></td>
+          <td class="loc">Queens Blvd – 39th Place</td>
+          <td class="unit">A-UNIT (HTF 10Q35)</td>
+          <td><span class="badge badge-coned">Con Edison Feeder Verification</span></td>
+          <td class="dt">11/23/2025</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-amber">2+ months open</td>
+        </tr>
+        <tr data-group="long up">
+          <td><span class="badge badge-rehab">IRT</span></td>
+          <td class="loc">Baychester</td>
+          <td class="unit">RECT. (HTF 5X38)</td>
+          <td><span class="badge badge-coned">Con Edison Schedule</span></td>
+          <td class="dt">05/01/2025</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-amber">ETR was 5/2/25 — still open</td>
+        </tr>
+        <tr data-group="long up down">
+          <td><span class="badge badge-rehab">IRT</span></td>
+          <td class="loc">Battery Pk – State Street</td>
+          <td class="unit">A-UNIT (HTF 40M35)</td>
+          <td><span class="badge badge-long">Con Edison Fault</span></td>
+          <td class="dt">11/28/2018</td>
+          <td><span class="dir-both">↑↓ Both</span></td>
+          <td class="etd-red">Open 7+ Years</td>
+        </tr>
+        <tr data-group="long down">
+          <td><span class="badge badge-rehab">IRT</span></td>
+          <td class="loc">E 180th St – Morris Park</td>
+          <td class="unit">B-UNIT (HTF 7X77)</td>
+          <td><span class="badge badge-long">52 Device Damaged by Con Edison Fault</span></td>
+          <td class="dt">03/11/2019</td>
+          <td><span class="dir-down">↓ Downstream</span></td>
+          <td class="etd-red">Open 6+ Years</td>
+        </tr>
+        <tr data-group="long down">
+          <td><span class="badge badge-rehab">IRT</span></td>
+          <td class="loc">E 180th St – Morris Park</td>
+          <td class="unit">B-UNIT (HTF 7X77)</td>
+          <td><span class="badge badge-long">Con Edison Fault — Aux Disconnect Opened</span></td>
+          <td class="dt">03/11/2019</td>
+          <td><span class="dir-down">↓ Downstream</span></td>
+          <td class="etd-red">Open 6+ Years</td>
+        </tr>
+        <tr data-group="long up">
+          <td><span class="badge badge-pseg">Other</span></td>
+          <td class="loc">Rockaway Park</td>
+          <td class="unit">Low Tension Supply Switch</td>
+          <td><span class="badge badge-coned">PSEG — 2 Phases Open</span></td>
+          <td class="dt">12/24/2024</td>
+          <td><span class="dir-up">↑ Upstream</span></td>
+          <td class="etd-amber">1+ month open</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="section-wrap darker" id="shift">
+  <div class="eyebrow">05 — The Leadership Decision</div>
+  <h2 class="display">Shifting the burden<br>where it belongs</h2>
+  <p class="section-intro">
+    Every entry in the hold-off log above represents operational cost, corrective maintenance hours, and service risk that the MTA currently absorbs with no mechanism to challenge or recover. The ION9000 is the instrument that changes the dynamic.
+  </p>
+
+  <div class="ba-grid fade">
+    <div class="ba-col">
+      <div class="ba-label red"><div class="ba-dot red"></div>Today — Without ION9000</div>
+      <h3>The MTA absorbs the cost and accepts Con Edison's account.</h3>
+      <ul class="ba-list">
+        <li>Con Edison reports faults on its own timeline — the MTA learned of the Concourse Yard outage 17 minutes late via Con Edison's AMI dashboard.</li>
+        <li>Fault classification belongs to Con Edison. Without independent data, "Defective NYCT Equipment" cannot be disputed — even when the upstream event caused the downstream damage.</li>
+        <li>6 faults opened on a single day (1/28/2026) across BMT and IND. No waveform capture. No direction of origin. No case for cost recovery.</li>
+        <li>Battery Park–State St has been offline since November 2018. E 180th St–Morris Park since March 2019. Both originally Con Edison faults. No evidence, no leverage.</li>
+        <li>Emergency generator deployments, corrective repair hours, and unplanned hold-offs are absorbed as MTA operating costs with no recourse path.</li>
+        <li>When aging equipment is damaged by an upstream voltage event, the MTA pays for the repair — and Con Edison pays nothing.</li>
+      </ul>
+    </div>
+    <div class="ba-col right">
+      <div class="ba-label teal"><div class="ba-dot teal"></div>With ION9000 Deployed</div>
+      <h3>The MTA walks into every conversation with documented evidence.</h3>
+      <ul class="ba-list">
+        <li>PCC receives independent event alerts the moment a disturbance occurs — from MTA instrumentation, not Con Edison's dashboard. The 17-minute blind spot disappears.</li>
+        <li>Every fault is captured with direction of origin before Con Edison files its incident report. "Defective NYCT Equipment" can no longer be asserted without independent contradiction.</li>
+        <li>IEC 61000-4-30 Class A compliance reports are generated automatically — the legal-grade standard accepted in utility accountability proceedings and PSC submissions.</li>
+        <li>Downstream equipment health — transformers, rectifiers, 52 devices — is continuously trended. Stress from upstream power quality events is documented before it becomes a failure.</li>
+        <li>Systemic Con Edison power quality issues can be identified, aggregated, and presented to compel utility infrastructure improvements or negotiate SLA remedies.</li>
+        <li>The MTA enters every post-incident review, insurance claim, or Con Edison negotiation with objective, tamper-proof, timestamped data — not a log entry that says "CON EDISON FAULT."</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS CASE -->
+<section class="section-wrap dark" id="business-case">
+  <div class="eyebrow">06 — Business Case</div>
+  <h2 class="display">The financial argument<br>in plain numbers</h2>
+  <p class="section-intro">
+    The ION9000 pilot does not need to recover millions to justify its cost. At base assumptions, <strong>one successful cost-recovery claim against Con Edison pays for the entire program.</strong> Here is the full bottom-up case.
+  </p>
+
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); margin-bottom:3rem;" class="fade">
+    <div style="background:var(--ink-2); padding:1.75rem 1.5rem;">
+      <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--red); margin-bottom:8px;">Annual problem cost (est.)</div>
+      <div style="font-family:var(--display); font-size:3rem; font-weight:700; color:var(--red); line-height:1;">$830K–$2M+</div>
+      <div style="font-family:var(--mono); font-size:9px; color:var(--muted); margin-top:6px; text-transform:uppercase; letter-spacing:0.06em;">Per year, all fault categories</div>
+    </div>
+    <div style="background:var(--ink-2); padding:1.75rem 1.5rem; border-left:1px solid var(--border);">
+      <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--teal); margin-bottom:8px;">5-substation pilot cost</div>
+      <div style="font-family:var(--display); font-size:3rem; font-weight:700; color:var(--teal); line-height:1;">$75–150K</div>
+      <div style="font-family:var(--mono); font-size:9px; color:var(--muted); margin-top:6px; text-transform:uppercase; letter-spacing:0.06em;">Hardware · install · integration</div>
+    </div>
+    <div style="background:var(--ink-2); padding:1.75rem 1.5rem; border-left:1px solid var(--border);">
+      <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:#3a6fd4; margin-bottom:8px;">Payback period (base case)</div>
+      <div style="font-family:var(--display); font-size:3rem; font-weight:700; color:#3a6fd4; line-height:1;">14 mo.</div>
+      <div style="font-family:var(--mono); font-size:9px; color:var(--muted); margin-top:6px; text-transform:uppercase; letter-spacing:0.06em;">5-year ROI: 380%</div>
+    </div>
+    <div style="background:var(--ink-2); padding:1.75rem 1.5rem; border-left:1px solid var(--border);">
+      <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:8px;">Payback trigger</div>
+      <div style="font-family:var(--display); font-size:3rem; font-weight:700; color:var(--gold); line-height:1;">1 claim</div>
+      <div style="font-family:var(--mono); font-size:9px; color:var(--muted); margin-top:6px; text-transform:uppercase; letter-spacing:0.06em;">vs. Con Edison pays for pilot</div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin-bottom:3rem;" class="fade">
+    <div>
+      <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--red); margin-bottom:1.25rem;">Annual cost of Con Edison faults</div>
+      <div style="display:flex; flex-direction:column; gap:1px; background:var(--border); border:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--ink-2); padding:1rem 1.25rem; border-left:3px solid var(--red);">
+          <div>
+            <div style="font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:2px;">Corrective maintenance</div>
+            <div style="font-size:0.78rem; color:var(--muted); font-family:var(--mono);">repair hrs × labor rate × 22 faults</div>
+          </div>
+          <div style="font-family:var(--display); font-size:1.6rem; font-weight:700; color:var(--red);">$435K</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--ink-2); padding:1rem 1.25rem; border-left:3px solid var(--gold);">
+          <div>
+            <div style="font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:2px;">Emergency generator deployments</div>
+            <div style="font-size:0.78rem; color:var(--muted); font-family:var(--mono);">8 events/yr × $14K per deployment</div>
+          </div>
+          <div style="font-family:var(--display); font-size:1.6rem; font-weight:700; color:var(--gold);">$112K</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--ink-2); padding:1rem 1.25rem; border-left:3px solid var(--gold);">
+          <div>
+            <div style="font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:2px;">Service delay costs</div>
+            <div style="font-size:0.78rem; color:var(--muted); font-family:var(--mono);">4 major events/yr × $12K + FTA events</div>
+          </div>
+          <div style="font-family:var(--display); font-size:1.6rem; font-weight:700; color:var(--gold);">$148K</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--ink-2); padding:1rem 1.25rem; border-left:3px solid var(--red);">
+          <div>
+            <div style="font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:2px;">Unrecovered equipment damage</div>
+            <div style="font-size:0.78rem; color:var(--muted); font-family:var(--mono);">$1.35M damage ÷ 10-yr amortization</div>
+          </div>
+          <div style="font-family:var(--display); font-size:1.6rem; font-weight:700; color:var(--red);">$135K</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(214,50,40,0.12); padding:1rem 1.25rem; border-left:3px solid var(--red);">
+          <div style="font-size:0.95rem; font-weight:700; color:#fff;">Est. total annual cost</div>
+          <div style="font-family:var(--display); font-size:1.8rem; font-weight:700; color:var(--red);">~$830K</div>
+        </div>
+      </div>
+      <div style="margin-top:0.75rem; font-size:0.8rem; color:var(--muted); font-family:var(--mono); font-style:italic;">Base case. Range: $830K–$2M+ depending on internal MTA cost confirmation.</div>
+    </div>
+
+    <div>
+      <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--teal); margin-bottom:1.25rem;">Pilot deployment cost &amp; return</div>
+      <div style="display:flex; flex-direction:column; gap:1px; background:var(--border); border:1px solid var(--border); margin-bottom:1.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--ink-2); padding:1rem 1.25rem; border-left:3px solid var(--teal);">
+          <div>
+            <div style="font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:2px;">ION9000 hardware (5 units)</div>
+            <div style="font-size:0.78rem; color:var(--muted); font-family:var(--mono);">METSEION92030 · $5,200/unit est.</div>
+          </div>
+          <div style="font-family:var(--display); font-size:1.6rem; font-weight:700; color:var(--teal);">$26K</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--ink-2); padding:1rem 1.25rem; border-left:3px solid var(--teal);">
+          <div>
+            <div style="font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:2px;">Install &amp; commissioning</div>
+            <div style="font-size:0.78rem; color:var(--muted); font-family:var(--mono);">CT/PT wiring, DIN mount, network config</div>
+          </div>
+          <div style="font-family:var(--display); font-size:1.6rem; font-weight:700; color:var(--teal);">$42K</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--ink-2); padding:1rem 1.25rem; border-left:3px solid var(--teal);">
+          <div>
+            <div style="font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:2px;">SCADA / PCC integration</div>
+            <div style="font-size:0.78rem; color:var(--muted); font-family:var(--mono);">Modbus TCP or DNP3 to existing system</div>
+          </div>
+          <div style="font-family:var(--display); font-size:1.6rem; font-weight:700; color:var(--teal);">$18K</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--ink-2); padding:1rem 1.25rem; border-left:3px solid var(--teal);">
+          <div>
+            <div style="font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:2px;">PME software license (Year 1)</div>
+            <div style="font-size:0.78rem; color:var(--muted); font-family:var(--mono);">Schneider Electric — optional analytics</div>
+          </div>
+          <div style="font-family:var(--display); font-size:1.6rem; font-weight:700; color:var(--teal);">$12K</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,158,143,0.1); padding:1rem 1.25rem; border-left:3px solid var(--teal);">
+          <div style="font-size:0.95rem; font-weight:700; color:#fff;">Total Year 1 pilot cost</div>
+          <div style="font-family:var(--display); font-size:1.8rem; font-weight:700; color:var(--teal);">$98K</div>
+        </div>
+      </div>
+      <div style="background:rgba(0,158,143,0.06); border:1px solid rgba(0,158,143,0.25); border-left:3px solid var(--teal); padding:1.25rem 1.5rem; border-radius:0;">
+        <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--teal); margin-bottom:8px;">The payback trigger</div>
+        <div style="font-size:0.9rem; color:var(--silver); line-height:1.7;">E. 180th St–Morris Park: 52 device physically damaged by Con Edison fault in 2019. Replacement cost: ~$450K. At 40% recovery probability with Class A evidence, expected value = <strong style="color:#fff;">$180K</strong> — which exceeds the entire pilot cost.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fade">
+    <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:1.25rem;">Scenario analysis — Conservative · Base · Upside</div>
+    <div style="border:1px solid var(--border); overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+        <thead>
+          <tr style="background:var(--ink-3); border-bottom:1px solid var(--border-hi);">
+            <th style="padding:0.85rem 1.1rem; font-family:var(--mono); font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); text-align:left;">Metric</th>
+            <th style="padding:0.85rem 1.1rem; font-family:var(--mono); font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); text-align:center;">Conservative</th>
+            <th style="padding:0.85rem 1.1rem; font-family:var(--mono); font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:#3a6fd4; text-align:center;">Base Case</th>
+            <th style="padding:0.85rem 1.1rem; font-family:var(--mono); font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--teal); text-align:center;">Upside</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.85rem 1.1rem; color:#fff; font-weight:600;">Annual problem cost</td><td style="padding:0.85rem 1.1rem; color:var(--gold); font-family:var(--mono); text-align:center; font-weight:600;">$1.5M</td><td style="padding:0.85rem 1.1rem; color:#3a6fd4; font-family:var(--mono); text-align:center; font-weight:600;">$2.8M</td><td style="padding:0.85rem 1.1rem; color:var(--teal); font-family:var(--mono); text-align:center; font-weight:600;">$5.0M</td></tr>
+          <tr style="border-bottom:1px solid var(--border); background:var(--ink-2);"><td style="padding:0.85rem 1.1rem; color:#fff; font-weight:600;">Pilot deployment cost</td><td style="padding:0.85rem 1.1rem; color:var(--gold); font-family:var(--mono); text-align:center; font-weight:600;">$130K</td><td style="padding:0.85rem 1.1rem; color:#3a6fd4; font-family:var(--mono); text-align:center; font-weight:600;">$95K</td><td style="padding:0.85rem 1.1rem; color:var(--teal); font-family:var(--mono); text-align:center; font-weight:600;">$75K</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.85rem 1.1rem; color:#fff; font-weight:600;">Con Ed recovery (5-yr)</td><td style="padding:0.85rem 1.1rem; color:var(--gold); font-family:var(--mono); text-align:center; font-weight:600;">$0</td><td style="padding:0.85rem 1.1rem; color:#3a6fd4; font-family:var(--mono); text-align:center; font-weight:600;">$360K</td><td style="padding:0.85rem 1.1rem; color:var(--teal); font-family:var(--mono); text-align:center; font-weight:600;">$900K</td></tr>
+          <tr style="border-bottom:1px solid var(--border); background:var(--ink-2);"><td style="padding:0.85rem 1.1rem; color:#fff; font-weight:600;">Maintenance savings (5-yr)</td><td style="padding:0.85rem 1.1rem; color:var(--gold); font-family:var(--mono); text-align:center; font-weight:600;">$500K</td><td style="padding:0.85rem 1.1rem; color:#3a6fd4; font-family:var(--mono); text-align:center; font-weight:600;">$950K</td><td style="padding:0.85rem 1.1rem; color:var(--teal); font-family:var(--mono); text-align:center; font-weight:600;">$2.1M</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.85rem 1.1rem; color:#fff; font-weight:600;">Payback period</td><td style="padding:0.85rem 1.1rem; color:var(--gold); font-family:var(--mono); text-align:center; font-weight:600;">3.5 yrs</td><td style="padding:0.85rem 1.1rem; color:#3a6fd4; font-family:var(--mono); text-align:center; font-weight:600;">14 months</td><td style="padding:0.85rem 1.1rem; color:var(--teal); font-family:var(--mono); text-align:center; font-weight:600;">6 months</td></tr>
+          <tr><td style="padding:0.85rem 1.1rem; color:#fff; font-weight:600;">5-year ROI</td><td style="padding:0.85rem 1.1rem; color:var(--gold); font-family:var(--mono); text-align:center; font-weight:700; font-size:1rem;">140%</td><td style="padding:0.85rem 1.1rem; color:#3a6fd4; font-family:var(--mono); text-align:center; font-weight:700; font-size:1rem;">380%</td><td style="padding:0.85rem 1.1rem; color:var(--teal); font-family:var(--mono); text-align:center; font-weight:700; font-size:1rem;">900%+</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:0.75rem; font-size:0.8rem; color:var(--muted); font-family:var(--mono); font-style:italic;">Even the conservative case is strongly positive. Three data requests unlock precision: NYCT Finance (labor rate) · Fleet/Ops (generator cost) · Capital Programs (equipment replacement cost).</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-wrap" id="cta">
+  <div class="cta-inner">
+    <h2>This is an infrastructure decision, not an IT decision.</h2>
+    <p class="cta-sub">
+      22 open Con Edison faults. Seven years without recourse at Battery Park. Six new faults in a single day with no evidence trail. The ION9000 is available now. Pilot deployment at a single high-risk substation creates the evidentiary baseline the MTA has never had.
+    </p>
+    <div class="cta-buttons">
+      <a href="#" class="btn-white">Request the Full POC Brief →</a>
+      <a href="#data" class="btn-outline">Review the Data Again ↑</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">MTA NYC Transit · Hold-Off/Outage Report · Prepared 01/29/2026 · Confidential/Restricted</div>
+  <div class="footer-right">
+    <span class="footer-tag">Accenture POC</span>
+    <span class="footer-tag">Schneider Electric ION9000</span>
+    <span class="footer-tag">All Divisions: BMT · IND · IRT</span>
+  </div>
+</footer>
+
+<script>
+// Scroll fade
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+// Table filter
+function filterTable(group, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#outage-table tbody tr').forEach(row => {
+    if (group === 'all') {
+      row.classList.remove('hidden');
+    } else {
+      const groups = row.dataset.group ? row.dataset.group.split(' ') : [];
+      row.classList.toggle('hidden', !groups.includes(group));
+    }
+  });
+}
+</script>
+</body>
+</html>

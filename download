@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Local dev
+node_modules/
+.env
+.env.local
+
+# Build artifacts (none expected — this is a static site)
+dist/
+build/
+
+# Temp files
+*.tmp
+*.bak
